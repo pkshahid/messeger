@@ -1,0 +1,64 @@
+version: "3.8"
+
+networks:
+  chat-network:
+    external: true
+    name: chat-network
+
+services:
+  redis:
+    container_name: redis
+    image: redis:7
+    ports:
+      - "6379:6379"
+    networks:
+      - chat-network
+
+  db:
+    image: postgres:15
+    container_name: db
+    environment:
+      POSTGRES_DB: chatdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d
+    networks:
+      - chat-network
+
+  app:
+    container_name: app
+    build:
+      context: messeger
+      dockerfile: Dockerfile
+    volumes:
+      - ./messeger:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - redis
+    networks:
+      - chat-network
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+    env_file:
+      - ./ENV/.django_env
+    # command:
+    #   - python3 manage.py runserver
+
+  adminer:
+    image: adminer
+    container_name: adminer
+    command: php -S 0.0.0.0:8081 -t /var/www/html
+    ports:
+      - '8081:8081'
+    networks:
+      - chat-network
+    depends_on:
+      - db
+

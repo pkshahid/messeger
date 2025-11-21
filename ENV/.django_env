@@ -1,0 +1,9 @@
+POSTGRES_DB=chatdb
+POSTGRES_USER=chatuser
+POSTGRES_PASSWORD=chatpass
+DB_HOST=db
+DB_PORT=5432
+
+DATABASE_URL=postgres://chatuser:chatpass@db:5432/chatdb
+
+REDIS_URL=redis://redis:6379
