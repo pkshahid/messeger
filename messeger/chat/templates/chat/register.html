@@ -8,7 +8,6 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -18,13 +17,13 @@
         .register-container {
             background: white;
             padding: 40px;
-            border-radius: 20px;
+            border-radius: 5px;
             box-shadow: 0 20px 60px rgba(0,0,0,0.3);
             width: 100%;
             max-width: 400px;
         }
-        h1 {
-            color: #667eea;
+        h3 {
+            color: #ff0000;
             margin-bottom: 30px;
             text-align: center;
             font-size: 2em;
@@ -36,7 +35,6 @@
             display: block;
             margin-bottom: 8px;
             color: #333;
-            font-weight: 600;
         }
         input[type="text"], input[type="password"] {
             width: 100%;
@@ -53,7 +51,7 @@
         .btn {
             width: 100%;
             padding: 14px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #ff0000 0%, #d30000 100%);
             color: white;
             border: none;
             border-radius: 10px;
@@ -71,9 +69,8 @@
             color: #666;
         }
         .login-link a {
-            color: #667eea;
+            color: #ea6666;
             text-decoration: none;
-            font-weight: 600;
         }
         .errorlist {
             background: #fee;
@@ -94,7 +91,7 @@
 </head>
 <body>
     <div class="register-container">
-        <h1>💬 Create Account</h1>
+        <h3>SIGN UP</h3>
         <form method="post">
             {% csrf_token %}
             
